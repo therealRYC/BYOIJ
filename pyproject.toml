@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "byoij"
+version = "0.0.1"
+description = "BYOIJ (Build Your Own ImageJ): Zero-tuning-knob GPU-native cellular and neuron image analysis stack"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Robert Chen" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.12",
+]
+
+[project.optional-dependencies]
+calcium = ["torch>=2.2", "tifffile>=2024.2", "zarr>=2.17", "anndata>=0.10", "pandas>=2.1"]
+ops = ["torch>=2.2", "tifffile>=2024.2", "zarr>=2.17", "scikit-image>=0.22"]
+neuron = ["torch>=2.2", "tifffile>=2024.2", "scikit-image>=0.22", "networkx>=3.2"]
+figures = ["matplotlib>=3.8", "pymupdf>=1.24"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+all = ["byoij[calcium,ops,neuron,figures,dev]"]
+
+[project.urls]
+Repository = "https://github.com/therealRYC/BYOIJ"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "261218 calcium-benchmark-and-v0/tests"]

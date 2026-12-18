@@ -1,0 +1,39 @@
+# Python / build
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Large microscopy & benchmark datasets (immutable raw sources tracked in data/raw/SOURCE_FILES.md)
+data/raw/**
+!data/raw/SOURCE_FILES.md
+!data/raw/.gitkeep
+data/processed/**
+!data/processed/.gitkeep
+*.tif
+*.tiff
+*.nd2
+*.czi
+*.h5
+*.h5ad
+*.zarr/
+*.npy
+*.npz
+*.parquet
+*.mp4
+*.avi
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
